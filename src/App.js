@@ -29,6 +29,7 @@ import Sales from './pages/Sales';
 import Login from './pages/Login';
 
 import Navbar from './components/Navbar';
+import AddStock from './pages/Addstock';
 
 function App() {
   return (
@@ -62,6 +63,7 @@ function App() {
                   <Route path="/Stock" element={<Stock />} />
                   <Route path="/ViewPage/:billId" element={<ViewPage />} />
                   <Route path="/Sales" element={<Sales />} />
+                    <Route path="/AddStock" element={<AddStock />} />
                 </Routes>
               </>
             } />

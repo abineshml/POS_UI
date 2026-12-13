@@ -1745,110 +1745,119 @@ main {
    31. STOCKS
 ======================================== */
 
-.stocks-section {
-  display: flex;
-  flex-direction: column;
+/* ========================================
+   NEW STOCK FORM - MATCH SCREENSHOT
+   Scoped to the Add Stock form so other pages stay unchanged.
+======================================== */
 
-  gap: 16px;
-  padding-top: 16px;
-}
-
-.stocks-list {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.stock-card {
-  display: flex;
-  flex-direction: column;
-
-  gap: 15px;
-  padding: 18px;
-
-  border: 1px solid var(--slate-200);
-  border-radius: 12px;
-
+body:has(form input[placeholder="Enter Item Code"]) .stocks-page {
   background: #ffffff;
-
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
-
-  transition: box-shadow 0.2s ease;
+  padding: 25px 28px;
 }
 
-.stock-card:hover {
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
-}
-
-.stock-card-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-
-  gap: 12px;
-  padding-bottom: 12px;
-
-  border-bottom: 1px solid var(--slate-100);
-}
-
-.stock-name {
-  color: var(--slate-800);
-  font-size: 15px;
+body:has(form input[placeholder="Enter Item Code"]) .styleitem {
+  margin: 10px 0 35px;
+  color: #222222;
+  text-align: right;
+  font-size: 36px;
   font-weight: 700;
 }
 
-.stock-status {
-  padding: 4px 10px;
-
-  border: 1px solid transparent;
-  border-radius: 9999px;
-
-  font-size: 11px;
-  font-weight: 600;
+body:has(form input[placeholder="Enter Item Code"]) form {
+  width: 80%;
+  max-width: 950px;
 }
 
-.stock-status.out-of-stock {
-  border-color: #fee2e2;
-  background: #fef2f2;
-  color: #ef4444;
-}
-
-.stock-status.low-stock {
-  border-color: #fef3c7;
-  background: #fffbeb;
-  color: #d97706;
-}
-
-.stock-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-
-  align-items: center;
-  gap: 16px;
-
-  font-size: 13px;
-}
-
-.stock-field-label {
+body:has(form input[placeholder="Enter Item Code"]) form label {
   display: block;
-  margin-bottom: 4px;
-
-  color: var(--slate-400);
-
-  font-size: 11px;
-  font-weight: 500;
+  margin: 0 0 5px;
+  color: #333333;
+  font-size: 18px;
+  font-weight: 400;
 }
 
-.stock-field-value {
-  color: var(--slate-700);
-  font-weight: 600;
+body:has(form input[placeholder="Enter Item Code"]) form input,
+body:has(form input[placeholder="Enter Item Code"]) form .form-control {
+  display: block;
+  width: 100%;
+  height: 47px;
+  margin: 0 0 30px;
+  padding: 8px 15px;
+  border: 1px solid #278b69 !important;
+  border-radius: 9px !important;
+  background: #ffffff;
+  color: #333333;
+  font-size: 18px;
+  box-shadow: none;
 }
 
-.stock-action-wrapper {
+body:has(form input[placeholder="Enter Item Code"]) form input:focus {
+  border-color: #16845f !important;
+  box-shadow: 0 0 0 2px rgba(39, 139, 105, 0.12);
+  outline: none;
+}
+
+body:has(form input[placeholder="Enter Item Code"]) form input::placeholder {
+  color: #777777;
+}
+
+body:has(form input[placeholder="Enter Item Code"]) form button {
+  min-width: 188px;
+  height: 47px;
+  margin: 0 0 0 0;
+  padding: 0 18px;
+  border: 1px solid #222222 !important;
+  border-radius: 9px !important;
+  background: #ffffff !important;
+  color: #222222 !important;
+  font-size: 18px;
+  font-weight: 400;
+  box-shadow: none !important;
+}
+
+body:has(form input[placeholder="Enter Item Code"]) form button:hover {
+  background: #f3f3f3 !important;
+}
+
+body:has(form input[placeholder="Enter Item Code"]) form .form-actions,
+body:has(form input[placeholder="Enter Item Code"]) form .modal-footer {
   display: flex;
-  grid-column: span 2;
+  align-items: center;
+  justify-content: space-between;
+  width: 80%;
+  padding: 0;
+  border: 0;
+  background: transparent;
 }
 
+@media (max-width: 768px) {
+  body:has(form input[placeholder="Enter Item Code"]) .styleitem {
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 25px;
+  }
+
+  body:has(form input[placeholder="Enter Item Code"]) form,
+  body:has(form input[placeholder="Enter Item Code"]) form .form-actions,
+  body:has(form input[placeholder="Enter Item Code"]) form .modal-footer {
+    width: 100%;
+  }
+
+  body:has(form input[placeholder="Enter Item Code"]) form button {
+    min-width: 0;
+    flex: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  body:has(form input[placeholder="Enter Item Code"]) .stocks-page {
+    padding: 18px 14px;
+  }
+
+  body:has(form input[placeholder="Enter Item Code"]) form button {
+    font-size: 15px;
+  }
+}
 
 /* ========================================
    32. COMMON BUTTONS
@@ -4373,4 +4382,478 @@ main {
         width: 100%;
     }
 
+}
+/* =========================================
+   STOCK PAGE - ITEM PAGE DESIGN
+========================================= */
+
+.stocks-page {
+  width: 100%;
+  padding: 25px 4% 40px;
+  min-height: calc(100vh - 70px);
+  box-sizing: border-box;
+  background: #ffffff;
+}
+
+
+/* HEADING */
+
+.stocks-heading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.stocks-heading .styleitem {
+  margin: 10px 0 0;
+  text-align: center;
+  font-size: 30px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+
+/* SEARCH TOOLBAR */
+
+.stocks-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+
+/* SEARCH BOX */
+
+.stocks-search {
+  width: 380px;
+  max-width: 100%;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  background: #ffffff;
+  border: 1px solid #dbe3ef;
+  border-radius: 9px;
+  overflow: hidden;
+  transition: 0.2s ease;
+}
+
+.stocks-search:focus-within {
+  border-color: #198754;
+  box-shadow: 0 0 0 3px rgba(25, 135, 84, 0.10);
+}
+
+.stocks-search input {
+  width: 100%;
+  height: 100%;
+  padding: 0 12px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #334155;
+  font-size: 14px;
+  box-shadow: none;
+}
+
+.stocks-search input::placeholder {
+  color: #94a3b8;
+}
+
+
+/* SEARCH BUTTON */
+
+.stocks-search button {
+  width: 48px;
+  min-width: 48px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: #198754;
+  color: #ffffff;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.stocks-search button:hover {
+  background: #157347;
+}
+
+
+/* ADD STOCK BUTTON */
+
+.stocks-add-btn {
+  height: 44px;
+  min-width: 125px;
+  padding: 0 20px;
+  border: 1px solid #198754;
+  border-radius: 8px;
+  background: #198754;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.stocks-add-btn:hover {
+  background: #157347;
+  border-color: #157347;
+  box-shadow: 0 4px 10px rgba(25, 135, 84, 0.15);
+}
+
+
+/* STOCK LIST */
+
+.stocks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+
+/* STOCK CARD */
+
+.stocks-card {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: 0.2s ease;
+  box-sizing: border-box;
+}
+
+.stocks-card:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+
+/* CARD HEADER */
+
+.stocks-card-header {
+  min-height: 49px;
+  padding: 10px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+  box-sizing: border-box;
+}
+
+.stocks-card-header h3 {
+  margin: 0;
+  color: #1e293b;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+
+/* STATUS AND ACTION */
+
+.stocks-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+
+/* STATUS */
+
+.stock-status {
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.stock-available {
+  color: #198754;
+  background: #e8f5ee;
+}
+
+.out-of-stock {
+  color: #dc3545;
+  background: #fcebed;
+}
+
+
+/* EDIT BUTTON */
+
+.stock-edit-btn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #475569;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.stock-edit-btn:hover {
+  color: #198754;
+  border-color: #198754;
+  background: #e8f5ee;
+}
+
+
+/* CARD BODY */
+
+.stocks-card-body {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  padding: 17px 16px;
+  box-sizing: border-box;
+}
+
+.stocks-detail {
+  min-width: 0;
+}
+
+.stocks-detail span {
+  display: block;
+  margin-bottom: 5px;
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.stocks-detail p {
+  margin: 0;
+  color: #1e293b;
+  font-size: 15px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+  .stocks-page {
+    padding: 20px 16px 30px;
+  }
+
+  .stocks-heading .styleitem {
+    font-size: 26px;
+  }
+
+  .stocks-card-body {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .stocks-toolbar {
+    gap: 10px;
+  }
+
+  .stocks-search {
+    flex: 1;
+    width: auto;
+  }
+
+}
+
+
+@media (max-width: 480px) {
+
+  .stocks-page {
+    padding: 18px 12px 25px;
+  }
+
+  .stocks-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .stocks-search {
+    width: 100%;
+    flex: none;
+  }
+
+  .stocks-add-btn {
+    width: 100%;
+  }
+
+  .stocks-card-header {
+    padding: 10px 12px;
+  }
+
+  .stocks-card-header h3 {
+    font-size: 14px;
+  }
+
+  .stocks-card-actions {
+    gap: 7px;
+  }
+
+  .stock-status {
+    padding: 5px 7px;
+    font-size: 11px;
+  }
+
+  .stocks-card-body {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 10px;
+    padding: 14px 12px;
+  }
+
+  .stocks-detail span {
+    font-size: 12px;
+  }
+
+  .stocks-detail p {
+    font-size: 14px;
+  }
+
+}
+
+.stocks-search button {
+  background: #212529 !important;
+  color: #ffffff !important;
+  opacity: 1 !important;
+  border: none !important;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.stocks-search button:hover {
+  background: #000000 !important;
+  color: #ffffff !important;
+  opacity: 1 !important;
+}
+
+.stocks-search button svg {
+  color: #ffffff !important;
+  opacity: 1 !important;
+}
+
+/* ADD STOCK PAGE - LIGHT THEME */
+
+.add-stock-page {
+  min-height: calc(100vh - 70px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 20px;
+  background: #ffffff;
+  box-sizing: border-box;
+}
+
+.add-stock-form {
+  width: 100%;
+  max-width: 550px;
+  padding: 35px 40px;
+  background: #ffffff;
+  border: 1px solid #dddddd;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.10);
+}
+
+.add-stock-form h2 {
+  text-align: center;
+  color: #212529;
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 30px;
+}
+
+.add-stock-field {
+  margin-bottom: 22px;
+}
+
+.add-stock-field label {
+  display: block;
+  color: #333333;
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.add-stock-field label span {
+  color: red;
+}
+
+.add-stock-field input {
+  width: 100%;
+  height: 48px;
+  padding: 10px 14px;
+  background: #ffffff;
+  color: #333333;
+  border: 1px solid #6c9e91;
+  border-radius: 8px;
+  outline: none;
+  font-size: 15px;
+  box-sizing: border-box;
+}
+
+.add-stock-field input:focus {
+  border-color: #198754;
+  box-shadow: 0 0 5px rgba(25, 135, 84, 0.2);
+}
+
+.add-stock-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.add-stock-buttons button {
+  width: 150px;
+  height: 45px;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.add-stock-create {
+  background: #ffffff;
+  color: #198754;
+  border: 1px solid #198754;
+}
+
+.add-stock-create:hover {
+  background: #198754;
+  color: #ffffff;
+}
+
+.add-stock-cancel {
+  background: #ffffff;
+  color: #dc3545;
+  border: 1px solid #dc3545;
+}
+
+.add-stock-cancel:hover {
+  background: #dc3545;
+  color: #ffffff;
+}
+
+@media (max-width: 600px) {
+  .add-stock-form {
+    padding: 25px 20px;
+  }
+
+  .add-stock-buttons {
+    gap: 12px;
+  }
+
+  .add-stock-buttons button {
+    width: 50%;
+  }
 }
